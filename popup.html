@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>AI Content Summarizer</title>
+    <link rel="stylesheet" type="text/css" href="popup.css" />
+  </head>
+  <body>
+    <h1>AI Content Summarizer</h1>
+    <button id="summarizeBtn">Summarize Page</button>
+    <div id="summaryOutput"></div>
+
+    <div id="subscriptionInfo" class="info-box">
+      <p>Status: <span id="subscriptionStatusText">Loading...</span></p>
+      <button id="optionsBtn">Options & Settings</button>
+    </div>
+
+    <div id="premiumFeatures" style="display: none">
+      <h2>Premium Features</h2>
+      <div class="feature-item">
+        <label for="autoSummarizeTogglePopup">Auto-Summarize New Pages:</label>
+        <input type="checkbox" id="autoSummarizeTogglePopup" />
+      </div>
+      <div class="feature-item">
+        <p>Export Summary:</p>
+        <button id="exportPdfBtn" class="export-btn">to PDF</button>
+        <button
+          id="exportNotionBtn"
+          class="export-btn"
+          title="Coming Soon!"
+          disabled
+        >
+          to Notion
+        </button>
+        <button
+          id="exportGoogleDocsBtn"
+          class="export-btn"
+          title="Coming Soon!"
+          disabled
+        >
+          to Google Docs
+        </button>
+      </div>
+    </div>
+    <div id="upgradeMessage" style="display: none" class="info-box">
+      <p>
+        Upgrade to Premium for unlimited summaries, auto-summarization, and
+        export options!
+      </p>
+      <button id="upgradeBtnPopup">Upgrade Now</button>
+    </div>
+
+    <div class="controls-container">
+      <div id="usageInfo">
+        <p>
+          Summaries remaining (Free Tier):
+          <span id="remainingSummaries">--</span>
+        </p>
+      </div>
+      <div class="language-selector-container">
+        <label for="languageSelectorPopup">Language:</label>
+        <select id="languageSelectorPopup"></select>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

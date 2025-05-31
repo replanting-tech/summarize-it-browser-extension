@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "AI Content Summarizer",
+  "version": "0.1.0",
+  "description": "Summarizes web content and YouTube videos using AI.",
+  "permissions": ["activeTab", "scripting", "storage", "alarms", "downloads"],
+  "host_permissions": ["https://*.openai.com/"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "images/icon16.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": ["*://*.youtube.com/watch*"],
+      "js": ["content.js"]
+    },
+    {
+      "matches": ["*://*.youtube.com/watch*"],
+      "js": ["youtube_content_script.js"],
+      "css": ["youtube_embedded_panel.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "youtube_embedded_panel.html",
+        "youtube_embedded_panel.css",
+        "images/icon16.png"
+      ],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ]
+}

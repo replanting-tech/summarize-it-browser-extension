@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Summarizer Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>AI Content Summarizer Settings</h1>
+
+      <section id="subscription-section">
+        <h2>Subscription Status</h2>
+        <p>Current Status: <span id="subscription-status">Free Tier</span></p>
+        <p id="premium-message" style="display: none">
+          You are on the Premium Tier! Enjoy unlimited summaries and all
+          features.
+        </p>
+        <p id="free-message">
+          Upgrade to Premium for unlimited summaries, automatic summarization,
+          export options, and usage analytics.
+        </p>
+        <button id="manage-subscription-btn">
+          Manage Subscription (Simulated)
+        </button>
+      </section>
+
+      <section id="analytics-section" style="display: none">
+        <h2>Usage Analytics (Premium)</h2>
+        <p>Summaries Generated: <span id="summaries-generated">0</span></p>
+        <p>Estimated Time Saved: <span id="time-saved">0 minutes</span></p>
+        <p>Popular Content Types: <span id="popular-content">N/A</span></p>
+      </section>
+
+      <section id="settings-section">
+        <h2>Settings</h2>
+        <div>
+          <label for="auto-summarize-toggle"
+            >Enable Automatic Summarization (Premium):</label
+          >
+          <input type="checkbox" id="auto-summarize-toggle" disabled />
+        </div>
+      </section>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>

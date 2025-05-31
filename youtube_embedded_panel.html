@@ -1,0 +1,45 @@
+<div id="aiSummarizerEmbeddedPanel" class="ai-summarizer-panel-container">
+  <div class="panel-header">
+    <h3>AI Video Summarizer</h3>
+    <div id="embeddedSubscriptionStatus" class="status-free">Free Tier</div>
+  </div>
+
+  <button id="summarizeVideoInPanelBtn" class="ai-summarizer-panel-button">
+    ✨ Summarize Video
+  </button>
+  <div id="embeddedSummaryOutput" class="ai-summarizer-panel-output">
+    Click 'Summarize Video' or the button near channel info.
+  </div>
+
+  <div id="embeddedFreeTierUsage" class="ai-summarizer-panel-usage-info">
+    Summaries remaining (Free Tier):
+    <span id="embeddedRemainingSummaries">--</span>
+  </div>
+
+  <div
+    id="embeddedPremiumFeatures"
+    class="premium-features-section"
+    style="display: none"
+  >
+    <h4>Premium Settings</h4>
+    <div class="feature-item">
+      <label for="embeddedAutoSummarizeToggle">Auto-Summarize Videos:</label>
+      <input type="checkbox" id="embeddedAutoSummarizeToggle" />
+    </div>
+    <div class="feature-item">
+      <button id="embeddedExportPdfBtn" class="export-btn-panel">
+        Export Summary (TXT)
+      </button>
+      <!-- Add placeholders for Notion/GDocs if desired -->
+    </div>
+  </div>
+
+  <div class="ai-summarizer-panel-controls">
+    <label for="languageSelectorPanel">Summary Language:</label>
+    <select id="languageSelectorPanel"></select>
+  </div>
+
+  <div class="panel-footer">
+    <a href="#" id="openOptionsPageFromPanel">Settings & Account</a>
+  </div>
+</div>

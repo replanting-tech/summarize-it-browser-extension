@@ -1,0 +1,233 @@
+/* Styles for the embedded panel */
+#aiSummarizerEmbeddedPanel.ai-summarizer-panel-container {
+  width: 100%; /* Take full width of its parent in the related videos column */
+  background-color: #282828; /* YouTube dark theme background */
+  border: 1px solid #383838; /* Slightly lighter border */
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px; /* Space below the panel */
+  color: #fff;
+  font-family: "YouTube Noto", Roboto, Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 1.1em;
+  color: #f1f1f1;
+  font-weight: 500;
+}
+
+#embeddedSubscriptionStatus {
+  font-size: 0.8em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+#embeddedSubscriptionStatus.status-free {
+  background-color: #555;
+  color: #ccc;
+}
+
+#embeddedSubscriptionStatus.status-premium {
+  background-color: #2a8ce8; /* Premium blue */
+  color: white;
+}
+
+#aiSummarizerEmbeddedPanel .ai-summarizer-panel-button {
+  background-color: #ff4e45; /* YouTube-like red/orange */
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 12px;
+  transition: background-color 0.2s;
+}
+
+#aiSummarizerEmbeddedPanel .ai-summarizer-panel-button:hover {
+  background-color: #e04038;
+}
+
+#aiSummarizerEmbeddedPanel .ai-summarizer-panel-button:disabled {
+  background-color: #555;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+#aiSummarizerEmbeddedPanel .ai-summarizer-panel-output {
+  background-color: #1e1e1e; /* Darker background for output */
+  border: 1px solid #383838;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  min-height: 80px;
+  max-height: 250px; /* Adjust as needed */
+  overflow-y: auto;
+  font-size: 0.95em;
+  line-height: 1.5;
+  color: #eee;
+  white-space: pre-wrap; /* Preserve line breaks in summary */
+}
+
+/* Scrollbar styling for webkit browsers */
+#aiSummarizerEmbeddedPanel .ai-summarizer-panel-output::-webkit-scrollbar {
+  width: 8px;
+}
+
+#aiSummarizerEmbeddedPanel
+  .ai-summarizer-panel-output::-webkit-scrollbar-track {
+  background: #282828;
+  border-radius: 4px;
+}
+
+#aiSummarizerEmbeddedPanel
+  .ai-summarizer-panel-output::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+
+#aiSummarizerEmbeddedPanel
+  .ai-summarizer-panel-output::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+#aiSummarizerEmbeddedPanel .ai-summarizer-panel-usage-info {
+  /* This is now #embeddedFreeTierUsage */
+  font-size: 0.85em;
+  color: #aaa;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.premium-features-section {
+  border-top: 1px solid #383838;
+  border-bottom: 1px solid #383838;
+  padding: 10px 0;
+  margin: 10px 0;
+}
+
+.premium-features-section h4 {
+  font-size: 0.9em;
+  color: #ccc;
+  margin-top: 0;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.premium-features-section .feature-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9em;
+  margin-bottom: 6px;
+  color: #ddd;
+}
+.premium-features-section .feature-item label {
+  margin-right: 8px;
+}
+.premium-features-section .feature-item input[type="checkbox"] {
+  transform: scale(1.1);
+  accent-color: #3ea6ff;
+}
+
+.export-btn-panel {
+  background-color: #3ea6ff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background-color 0.2s;
+}
+.export-btn-panel:hover {
+  background-color: #2a8ce8;
+}
+.export-btn-panel:disabled {
+  background-color: #555;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+#aiSummarizerEmbeddedPanel .ai-summarizer-panel-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 12px; /* Increased margin */
+  font-size: 0.85em;
+  color: #aaa;
+}
+
+#aiSummarizerEmbeddedPanel .ai-summarizer-panel-controls label {
+  margin-right: 6px;
+}
+
+#aiSummarizerEmbeddedPanel #languageSelectorPanel {
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid #555;
+  background-color: #222;
+  color: #eee;
+  font-size: 0.9em;
+}
+
+.panel-footer {
+  margin-top: auto; /* Pushes footer to the bottom if panel has flex column */
+  padding-top: 10px;
+  border-top: 1px solid #383838;
+  text-align: center;
+  font-size: 0.8em;
+}
+
+.panel-footer a {
+  color: #3ea6ff;
+  text-decoration: none;
+}
+.panel-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Styles for the "Summarize" button next to Subscribe button */
+.ai-summarizer-action-button {
+  background-color: #3ea6ff; /* A distinct but fitting color */
+  color: white;
+  border: none;
+  padding: 0 16px; /* Match YouTube's button padding */
+  height: 36px; /* Match YouTube's button height */
+  border-radius: 18px; /* Match YouTube's button radius */
+  cursor: pointer;
+  font-size: 14px; /* Match YouTube's button font size */
+  font-weight: 500; /* Match YouTube's button font weight */
+  margin-left: 8px; /* Space from the subscribe button */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.ai-summarizer-action-button:hover {
+  background-color: #2a8ce8;
+}
+
+.ai-summarizer-action-button:disabled {
+  background-color: #555;
+  color: #aaa;
+  cursor: not-allowed;
+}

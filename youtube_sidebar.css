@@ -1,0 +1,112 @@
+/* Ensure this ID is unique to avoid conflicts */
+#aiSummarizerSidebar.ai-summarizer-sidebar-container {
+  width: 320px;
+  height: auto; /* Adjust as needed, or make it fit content */
+  max-height: 80vh; /* Limit height to viewport */
+  position: fixed;
+  top: 80px; /* Adjust based on YouTube's header height */
+  right: 20px;
+  z-index: 9999;
+  background-color: #282828; /* Dark theme similar to YouTube */
+  border: 1px solid #444;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  color: #fff;
+  font-family: "YouTube Noto", Roboto, Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+#aiSummarizerSidebar .sidebar-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #444;
+}
+
+#aiSummarizerSidebar .sidebar-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 10px;
+}
+
+#aiSummarizerSidebar .sidebar-header h3 {
+  margin: 0;
+  font-size: 1.1em;
+  font-weight: 500;
+}
+
+#aiSummarizerSidebar .sidebar-button {
+  background-color: #ff4e45; /* YouTube-like red/orange */
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 15px;
+  transition: background-color 0.2s;
+}
+
+#aiSummarizerSidebar .sidebar-button:hover {
+  background-color: #e04038;
+}
+
+#aiSummarizerSidebar .sidebar-button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+#aiSummarizerSidebar .sidebar-output {
+  background-color: #1e1e1e;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+  min-height: 100px;
+  max-height: 300px; /* Limit summary text height */
+  overflow-y: auto;
+  font-size: 0.95em;
+  line-height: 1.5;
+  color: #eee;
+}
+
+/* Scrollbar styling for webkit browsers */
+#aiSummarizerSidebar .sidebar-output::-webkit-scrollbar {
+  width: 8px;
+}
+
+#aiSummarizerSidebar .sidebar-output::-webkit-scrollbar-track {
+  background: #282828;
+  border-radius: 4px;
+}
+
+#aiSummarizerSidebar .sidebar-output::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+
+#aiSummarizerSidebar .sidebar-output::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+#aiSummarizerSidebar .sidebar-usage-info {
+  font-size: 0.85em;
+  color: #aaa;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#aiSummarizerSidebar .sidebar-footer {
+  margin-top: auto; /* Pushes footer to the bottom */
+  padding-top: 10px;
+  border-top: 1px solid #444;
+  text-align: center;
+  font-size: 0.8em;
+  color: #888;
+}
