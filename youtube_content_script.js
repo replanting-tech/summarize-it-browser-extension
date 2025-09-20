@@ -75,47 +75,47 @@
       }
 
       // 2. Inject the "Summarize" Action Button (if not already part of the panel)
-      if (!document.getElementById(ACTION_BUTTON_ID)) {
-        summarizeActionButton = document.createElement("button");
-        summarizeActionButton.id = ACTION_BUTTON_ID;
-        summarizeActionButton.className = "ai-summarizer-action-button";
-        summarizeActionButton.textContent = "Summarize";
+      // if (!document.getElementById(ACTION_BUTTON_ID)) {
+      //   summarizeActionButton = document.createElement("button");
+      //   summarizeActionButton.id = ACTION_BUTTON_ID;
+      //   summarizeActionButton.className = "ai-summarizer-action-button";
+      //   summarizeActionButton.textContent = "Summarize";
 
-        const subscribeButtonRenderer = await waitForElement(
-          "ytd-subscribe-button-renderer"
-        );
-        const ownerButtonsContainer =
-          subscribeButtonRenderer?.closest("#owner-sub-count") ||
-          subscribeButtonRenderer?.closest(".ytd-video-owner-renderer") ||
-          subscribeButtonRenderer?.closest(
-            "#top-row.ytd-watch-metadata #subscribe-button"
-          ) ||
-          document.querySelector(
-            "#meta-contents #subscribe-button.ytd-video-secondary-info-renderer"
-          );
+      //   const subscribeButtonRenderer = await waitForElement(
+      //     "ytd-subscribe-button-renderer"
+      //   );
+      //   const ownerButtonsContainer =
+      //     subscribeButtonRenderer?.closest("#owner-sub-count") ||
+      //     subscribeButtonRenderer?.closest(".ytd-video-owner-renderer") ||
+      //     subscribeButtonRenderer?.closest(
+      //       "#top-row.ytd-watch-metadata #subscribe-button"
+      //     ) ||
+      //     document.querySelector(
+      //       "#meta-contents #subscribe-button.ytd-video-secondary-info-renderer"
+      //     );
 
-        if (ownerButtonsContainer && subscribeButtonRenderer) {
-          const actualSubscribeButtonParent =
-            subscribeButtonRenderer.parentElement;
-          if (actualSubscribeButtonParent) {
-            actualSubscribeButtonParent.appendChild(summarizeActionButton);
-          } else {
-            ownerButtonsContainer.appendChild(summarizeActionButton);
-          }
-        } else {
-          console.error(
-            'Could not find a suitable place for the "Summarize" action button near subscribe.'
-          );
-          const metaButtons = document.querySelector(
-            "#meta-contents #buttons.ytd-c4-tabbed-header-renderer"
-          );
-          if (metaButtons) {
-            metaButtons.appendChild(summarizeActionButton);
-          } else {
-            console.error("Ultimate fallback for action button failed.");
-          }
-        }
-      }
+      //   if (ownerButtonsContainer && subscribeButtonRenderer) {
+      //     const actualSubscribeButtonParent =
+      //       subscribeButtonRenderer.parentElement;
+      //     if (actualSubscribeButtonParent) {
+      //       actualSubscribeButtonParent.appendChild(summarizeActionButton);
+      //     } else {
+      //       ownerButtonsContainer.appendChild(summarizeActionButton);
+      //     }
+      //   } else {
+      //     console.error(
+      //       'Could not find a suitable place for the "Summarize" action button near subscribe.'
+      //     );
+      //     const metaButtons = document.querySelector(
+      //       "#meta-contents #buttons.ytd-c4-tabbed-header-renderer"
+      //     );
+      //     if (metaButtons) {
+      //       metaButtons.appendChild(summarizeActionButton);
+      //     } else {
+      //       console.error("Ultimate fallback for action button failed.");
+      //     }
+      //   }
+      // }
 
       initializeUIReferences();
       setupAllEventListeners();
@@ -348,13 +348,25 @@
     const openOptionsPageLink = document.getElementById(
       "openOptionsPageFromPanel"
     );
-    if (openOptionsPageLink && !openOptionsPageLink.dataset.listenerAttached) {
-      openOptionsPageLink.addEventListener("click", (e) => {
-        e.preventDefault();
-        chrome.runtime.openOptionsPage();
-      });
-      openOptionsPageLink.dataset.listenerAttached = "true";
-    }
+    // if (openOptionsPageLink && !openOptionsPageLink.dataset.listenerAttached) {
+    //   openOptionsPageLink.addEventListener("click", (e) => {
+    //     e.preventDefault();
+    //     console.log(
+    //       "Open options link clicked. Type of chrome.runtime.openOptionsPage:",
+    //       typeof chrome.runtime.openOptionsPage
+    //     );
+    //     if (typeof chrome.runtime.openOptionsPage === "function") {
+    //       chrome.runtime.openOptionsPage();
+    //     } else {
+    //       console.error(
+    //         "chrome.runtime.openOptionsPage is not a function. Available chrome.runtime keys:",
+    //         Object.keys(chrome.runtime).join(", ")
+    //       );
+    //       alert("Could not open options page. See console for details.");
+    //     }
+    //   });
+    //   openOptionsPageLink.dataset.listenerAttached = "true";
+    // }
   }
 
   function getYouTubeVideoIdFromUrl() {

@@ -10,37 +10,126 @@
     <div class="container">
       <h1>AI Content Summarizer Settings</h1>
 
-      <section id="subscription-section">
-        <h2>Subscription Status</h2>
-        <p>Current Status: <span id="subscription-status">Free Tier</span></p>
-        <p id="premium-message" style="display: none">
-          You are on the Premium Tier! Enjoy unlimited summaries and all
-          features.
-        </p>
-        <p id="free-message">
-          Upgrade to Premium for unlimited summaries, automatic summarization,
-          export options, and usage analytics.
-        </p>
-        <button id="manage-subscription-btn">
-          Manage Subscription (Simulated)
-        </button>
+      <section id="account-section">
+        <h2>Account</h2>
+        <div id="user-info" style="display: none">
+          <p>Logged in as: <span id="user-email"></span></p>
+          <button id="logout-button">Logout</button>
+        </div>
+        <div id="auth-links">
+          <p>
+            <a href="login.html">Login</a> to manage your subscription and sync
+            settings.
+          </p>
+        </div>
       </section>
 
-      <section id="analytics-section" style="display: none">
-        <h2>Usage Analytics (Premium)</h2>
-        <p>Summaries Generated: <span id="summaries-generated">0</span></p>
-        <p>Estimated Time Saved: <span id="time-saved">0 minutes</span></p>
-        <p>Popular Content Types: <span id="popular-content">N/A</span></p>
+      <section id="subscription-section">
+        <h2>Your Current Plan</h2>
+        <div id="current-plan-details">
+          <p>Status: <strong id="subscription-status">Login to view</strong></p>
+          <div id="free-tier-info" style="display: none">
+            <p>You are currently on the <strong>Free Plan</strong>.</p>
+            <p>Features:</p>
+            <ul>
+              <li>Batas 3 ringkasan/hari</li>
+              <li>Ringkasan video saja</li>
+              <li>Tidak bisa ekspor</li>
+              <li>Tidak bisa tanya ke ringkasan</li>
+            </ul>
+            <p>
+              Summaries used today: <span id="daily-summary-count">0</span>/3
+            </p>
+          </div>
+          <div id="premium-tier-info" style="display: none">
+            <p>You are a <strong>Premium Subscriber</strong>! 🎉</p>
+            <p>Enjoy all exclusive features:</p>
+            <ul>
+              <li>Ringkasan tanpa batas (teks, video, PDF)</li>
+              <li>Ekspor ke PDF / Notion / Docs</li>
+              <li>Tanya ke ringkasan (ask AI about this)</li>
+              <li>Personalization (gaya ringkasan)</li>
+              <li>Riwayat tanpa batas</li>
+              <li>Mode akademik / presentasi / bullet point</li>
+              <li>Priority support</li>
+            </ul>
+            <button id="manage-subscription-btn">Manage Subscription</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing-section">
+        <h2>Upgrade to Premium</h2>
+        <div class="pricing-plans">
+          <div class="plan free-plan">
+            <h3>🔰 Freemium (Gratis)</h3>
+            <ul>
+              <li>Batas 3 ringkasan/hari</li>
+              <li>Ringkasan video saja</li>
+              <li>Tidak bisa ekspor</li>
+              <li>Tidak bisa tanya ke ringkasan</li>
+              <li>Personalization (gaya ringkasan)</li>
+              <li>Riwayat tanpa batas</li>
+              <li>Mode akademik / presentasi / bullet point</li>
+              <li>Priority support</li>
+            </ul>
+            <button id="select-free-btn" disabled>Current Plan</button>
+          </div>
+          <div class="plan premium-plan">
+            <h3>🚀 Premium</h3>
+            <p class="price">Rp29.000 - Rp49.000 / bulan</p>
+            <p class="price-annual">
+              atau Rp249.000 - Rp399.000 / tahun (Diskon 20-30%)
+            </p>
+            <ul>
+              <li>Ringkasan tanpa batas (teks, video, PDF)</li>
+              <li>Ekspor ke PDF / Notion / Docs</li>
+              <li>Tanya ke ringkasan (ask AI about this)</li>
+              <li>Personalization (gaya ringkasan)</li>
+              <li>Riwayat tanpa batas</li>
+              <li>Mode akademik / presentasi / bullet point</li>
+              <li>Priority support</li>
+            </ul>
+            <button id="upgrade-to-premium-btn">Upgrade to Premium</button>
+          </div>
+        </div>
       </section>
 
       <section id="settings-section">
-        <h2>Settings</h2>
+        <h2>Settings (Premium Features)</h2>
         <div>
-          <label for="auto-summarize-toggle"
-            >Enable Automatic Summarization (Premium):</label
-          >
-          <input type="checkbox" id="auto-summarize-toggle" disabled />
+          <div>
+            <label for="auto-summarize-toggle"
+              >Enable Automatic Summarization:</label
+            >
+            <input type="checkbox" id="auto-summarize-toggle" />
+            <small>(Premium Feature)</small>
+          </div>
+          <div>
+            <label for="summary-style-select">Gaya Ringkasan:</label>
+            <select id="summary-style-select">
+              <option value="default">Default</option>
+              <option value="academic">Mode Akademik</option>
+              <option value="presentation">Mode Presentasi</option>
+              <option value="bullet">Mode Bullet Point</option>
+            </select>
+            <small>(Premium Feature)</small>
+          </div>
+          <!-- Add more premium settings here as needed -->
         </div>
+      </section>
+
+      <section id="usage-analytics-section" style="display: none">
+        <!-- Initially hidden, shown for premium -->
+        <h2>Usage Analytics</h2>
+        <p>Summaries Generated: <span id="summaries-generated">0</span></p>
+        <p>Estimated Time Saved: <span id="time-saved">0 minutes</span></p>
+        <p>Popular Content Types: <span id="popular-content">N/A</span></p>
+        <p>
+          Riwayat Ringkasan:
+          <button id="view-history-btn">Lihat Riwayat</button>
+          <small>(Premium Feature)</small>
+        </p>
       </section>
     </div>
     <script src="options.js"></script>

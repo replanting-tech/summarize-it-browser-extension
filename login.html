@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - AI Content Summarizer</title>
+    <link rel="stylesheet" href="login.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <img src="images/logo.png" alt="Ringkas AI Logo" class="logo" />
+
+      <h1 class="login-title">
+        Register & Login <span class="highlight">AI Content Summarizer</span>
+      </h1>
+
+      <form id="otpLoginForm">
+        <div class="form-group">
+          <label for="otpEmail">Your Email</label>
+          <input
+            type="email"
+            id="otpEmail"
+            name="otpEmail"
+            placeholder="your@email.com"
+            required
+          />
+        </div>
+        <div class="form-group" id="otpInputGroup" style="display: none">
+          <label for="otpCode">Enter OTP Code</label>
+          <input type="text" id="otpCode" name="otpCode" placeholder="123456" />
+        </div>
+        <button type="submit" id="otpLoginButton">Send Magic Link</button>
+      </form>
+
+      <p id="infoMessage" class="info-message"></p>
+      <p id="errorMessage" class="error-message"></p>
+
+      <div class="bottom-links">
+        <p><a href="options.html">← Back to home</a></p>
+      </div>
+    </div>
+
+    <script src="login.js"></script>
+  </body>
+</html>

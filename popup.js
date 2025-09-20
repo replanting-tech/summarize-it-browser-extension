@@ -170,6 +170,10 @@ document.addEventListener("DOMContentLoaded", () => {
             request.newLanguage
           );
         }
+      } else if (request.action === "loginStatusChanged") {
+        console.log("Popup received loginStatusChanged:", request.isLoggedIn);
+        // Re-fetch and update UI as login status might affect subscription info
+        requestAndUpdateUI();
       }
     }
   });
@@ -327,12 +331,36 @@ document.addEventListener("DOMContentLoaded", () => {
   // Event listener for Options button
   if (optionsBtn) {
     optionsBtn.addEventListener("click", () => {
-      chrome.runtime.openOptionsPage();
+      console.log(
+        "Options button clicked. Type of chrome.runtime.openOptionsPage:",
+        typeof chrome.runtime.openOptionsPage
+      );
+      if (typeof chrome.runtime.openOptionsPage === "function") {
+        chrome.runtime.openOptionsPage();
+      } else {
+        console.error(
+          "chrome.runtime.openOptionsPage is not a function. Available chrome.runtime keys:",
+          Object.keys(chrome.runtime).join(", ")
+        );
+        alert("Could not open options page. See console for details.");
+      }
     });
   }
   if (upgradeBtnPopup) {
     upgradeBtnPopup.addEventListener("click", () => {
-      chrome.runtime.openOptionsPage();
+      console.log(
+        "Upgrade button clicked. Type of chrome.runtime.openOptionsPage:",
+        typeof chrome.runtime.openOptionsPage
+      );
+      if (typeof chrome.runtime.openOptionsPage === "function") {
+        chrome.runtime.openOptionsPage();
+      } else {
+        console.error(
+          "chrome.runtime.openOptionsPage is not a function. Available chrome.runtime keys:",
+          Object.keys(chrome.runtime).join(", ")
+        );
+        alert("Could not open options page. See console for details.");
+      }
     });
   }
 

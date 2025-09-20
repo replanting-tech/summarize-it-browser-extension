@@ -169,7 +169,8 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  margin-top: 12px; /* Increased margin */
+  margin-top: 6px; /* Increased margin */
+  margin-bottom: 6px;
   font-size: 0.85em;
   color: #aaa;
 }

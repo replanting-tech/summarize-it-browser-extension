@@ -4,9 +4,14 @@
   "version": "0.1.0",
   "description": "Summarizes web content and YouTube videos using AI.",
   "permissions": ["activeTab", "scripting", "storage", "alarms", "downloads"],
-  "host_permissions": ["https://*.openai.com/"],
+  "host_permissions": [
+    "https://*.openai.com/",
+    "https://xxnmjmtsshelxsjgdkdf.supabase.co/",
+    "https://summarize-it.terimajadi.com/"
+  ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   },
   "options_ui": {
     "page": "options.html",
